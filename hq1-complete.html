@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HemoQueen - Advanced Hb Testing Technology</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #e63946;
+            --light-red: #ff6b7a;
+            --dark-red: #c1121f;
+            --pure-white: #ffffff;
+            --light-gray: #f8f9fa;
+            --medium-gray: #e9ecef;
+            --dark-gray: #495057;
+            --text-dark: #212529;
+            --accent-blue: #457b9d;
+            --accent-light-blue: #a8dadc;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: var(--pure-white);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: var(--pure-white);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--primary-red);
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(230, 57, 70, 0.5);
+        }
+        
+        /* User Menu */
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--pure-white) 0%, var(--light-gray) 100%);
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+        }
+        
+        .hero h1 span {
+            color: var(--primary-red);
+        }
+        
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: var(--dark-gray);
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Dashboard Grid */
+        .dashboard {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .dashboard-card {
+            background: var(--pure-white);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            margin-bottom: 1rem;
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+        
+        .card-description {
+            color: var(--dark-gray);
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: var(--pure-white);
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+        
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+        
+        /* Chatbot */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+        }
+        
+        .chatbot-modal {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: var(--pure-white);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: none;
+            flex-direction: column;
+            z-index: 1001;
+        }
+        
+        .chat-header {
+            background: var(--primary-red);
+            color: white;
+            padding: 1rem;
+            border-radius: 15px 15px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            max-height: 350px;
+        }
+        
+        .chat-input {
+            padding: 1rem;
+            border-top: 1px solid var(--medium-gray);
+        }
+        
+        .chat-input input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--medium-gray);
+            border-radius: 20px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .chat-input button {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        
+        /* Test Results */
+        .test-results {
+            background: var(--light-gray);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            display: none;
+        }
+        
+        .hb-level {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin: 1rem 0;
+        }
+        
+        .status-normal {
+            color: #28a745;
+        }
+        
+        .status-low {
+            color: #dc3545;
+        }
+        
+        .status-high {
+            color: #007bff;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-modal {
+                width: 90%;
+                height: 70%;
+                bottom: 1rem;
+                right: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <i class="fas fa-tint"></i>
+                <div class="logo-text">HemoQueen</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                    <li><a href="#" onclick="showSection('profile')">Profile</a></li>
+                    <li><a href="#" onclick="showSection('history')">History</a></li>
+                    <li><a href="#" onclick="showSection('blood')">Blood Donation</a></li>
+                </ul>
+            </nav>
+            <div class="user-menu">
+                <div class="user-avatar" onclick="showSection('profile')" id="userAvatar">
+                    U
+                </div>
+                <button class="cta-button" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Dashboard Section -->
+        <div id="dashboardSection">
+            <div class="hero">
+                <h1>Welcome to <span>HemoQueen</span></h1>
+                <p>Advanced AI-powered hemoglobin testing and blood donation platform</p>
+            </div>
+            
+            <div class="dashboard">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <div class="card-title">Take Test</div>
+                        <div class="card-description">Upload a fingernail image for hemoglobin analysis</div>
+                        <button class="cta-button" onclick="openTestModal()">Start Test</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="card-title">Blood Donation</div>
+                        <div class="card-description">Request blood or register as a donor</div>
+                        <button class="cta-button" onclick="openBloodModal()">Manage Blood</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="card-title">Health Stats</div>
+                        <div class="card-description">View your hemoglobin trends and health data</div>
+                        <button class="cta-button" onclick="showSection('history')">View Stats</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="card-title">Profile</div>
+                        <div class="card-description">Manage your personal information and preferences</div>
+                        <button class="cta-button" onclick="showSection('profile')">Edit Profile</button>
+                    </div>
+                </div>
+                
+                <!-- Recent Test Results -->
+                <div id="recentResults" style="display: none;">
+                    <h2>Recent Test Results</h2>
+                    <div class="test-results" id="testResults">
+                        <!-- Test results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Profile Section -->
+        <div id="profileSection" style="display: none;">
+            <div class="dashboard">
+                <h2>Profile Settings</h2>
+                <div class="dashboard-card">
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Age</label>
+                            <input type="number" id="profileAge">
+                        </div>
+                        <div class="form-group">
+                            <label>Blood Type</label>
+                            <select id="profileBloodType">
+                                <option value="">Select blood type</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" id="profileLocation">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone</label>
+                            <input type="tel" id="profilePhone">
+                        </div>
+                        <button type="submit" class="cta-button">Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- History Section -->
+        <div id="historySection" style="display: none;">
+            <div class="dashboard">
+                <h2>Test History</h2>
+                <div id="testHistory">
+                    <!-- Test history will be populated here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Blood Donation Section -->
+        <div id="bloodSection" style="display: none;">
+            <div class="dashboard">
+                <h2>Blood Donation Management</h2>
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div class="card-title">Request Blood</div>
+                        <div class="card-description">Create a blood donation request</div>
+                        <button class="cta-button" onclick="openRequestModal()">Request Blood</button>
+                    </div>
+                    
+                    <div class="dashboard-card">
+                        <div class="card-icon">
+                            <i class="fas fa-user-plus"></i>
+                        </div>
+                        <div class="card-title">Register as Donor</div>
+                        <div class="card-description">Join our donor network</div>
+                        <button class="cta-button" onclick="openDonorModal()">Register</button>
+                    </div>
+                </div>
+                
+                <div id="bloodListings">
+                    <!-- Blood requests and donations will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Modal -->
+    <div id="testModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('testModal')">&times;</span>
+            <h2>Hemoglobin Test</h2>
+            <p>Upload a clear image of your fingernail for analysis</p>
+            
+            <div class="form-group">
+                <label>Upload Image</label>
+                <input type="file" id="testImage" accept="image/*" onchange="previewImage()">
+            </div>
+            
+            <div id="imagePreview" style="display: none; margin: 1rem 0;">
+                <img id="previewImg" style="max-width: 100%; border-radius: 8px;">
+            </div>
+            
+            <button class="cta-button" onclick="analyzeImage()" id="analyzeBtn" style="display: none;">
+                Analyze Image
+            </button>
+            
+            <div id="testResults" class="test-results" style="display: none;">
+                <!-- Results will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Blood Request Modal -->
+    <div id="bloodRequestModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('bloodRequestModal')">&times;</span>
+            <h2>Request Blood Donation</h2>
+            
+            <form id="bloodRequestForm">
+                <div class="form-group">
+                    <label>Patient Name *</label>
+                    <input type="text" id="requestPatientName" required>
+                </div>
+                <div class="form-group">
+                    <label>Blood Type Needed *</label>
+                    <select id="requestBloodType" required>
+                        <option value="">Select blood type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Units Needed *</label>
+                    <input type="number" id="requestUnits" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label>Hospital *</label>
+                    <input type="text" id="requestHospital" required>
+                </div>
+                <div class="form-group">
+                    <label>City *</label>
+                    <input type="text" id="requestCity" required>
+                </div>
+                <div class="form-group">
+                    <label>Urgency</label>
+                    <select id="requestUrgency">
+                        <option value="normal">Normal</option>
+                        <option value="urgent">Urgent</option>
+                        <option value="critical">Critical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Contact Information *</label>
+                    <input type="text" id="requestContact" required>
+                </div>
+                <button type="submit" class="cta-button">Submit Request</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Donor Registration Modal -->
+    <div id="donorModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal('donorModal')">&times;</span>
+            <h2>Register as Blood Donor</h2>
+            
+            <form id="donorForm">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="donorName" required>
+                </div>
+                <div class="form-group">
+                    <label>Blood Type</label>
+                    <select id="donorBloodType">
+                        <option value="">Select blood type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="donorAge" min="18" max="65">
+                </div>
+                <div class="form-group">
+                    <label>Location *</label>
+                    <input type="text" id="donorLocation" required>
+                </div>
+                <div class="form-group">
+                    <label>Contact Information *</label>
+                    <input type="text" id="donorContact" required>
+                </div>
+                <div class="form-group">
+                    <label>Availability</label>
+                    <select id="donorAvailability">
+                        <option value="anytime">Anytime</option>
+                        <option value="weekdays">Weekdays</option>
+                        <option value="weekends">Weekends</option>
+                    </select>
+                </div>
+                <button type="submit" class="cta-button">Register as Donor</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" onclick="toggleChatbot()">
+        <i class="fas fa-comments"></i>
+    </button>
+    
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chat-header">
+            <span>Health Assistant</span>
+            <button onclick="toggleChatbot()" style="background: none; border: none; color: white; cursor: pointer;">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div style="color: var(--dark-gray); font-style: italic;">
+                Hello! I'm your HemoQueen health assistant. How can I help you today?
+            </div>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask me anything about health..." onkeypress="handleChatKeyPress(event)">
+            <button onclick="sendChatMessage()">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:5000/api';
+        let currentUser = null;
+        let authToken = null;
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadUserProfile();
+        });
+
+        // Authentication functions
+        function checkAuth() {
+            authToken = localStorage.getItem('token');
+            currentUser = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            if (!authToken) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            updateUserAvatar();
+        }
+
+        function updateUserAvatar() {
+            const avatar = document.getElementById('userAvatar');
+            if (currentUser.full_name) {
+                avatar.textContent = currentUser.full_name.charAt(0).toUpperCase();
+            } else if (currentUser.username) {
+                avatar.textContent = currentUser.username.charAt(0).toUpperCase();
+            }
+        }
+
+        function logout() {
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            window.location.href = 'login.html';
+        }
+
+        // API helper functions
+        async function apiCall(endpoint, options = {}) {
+            const url = `${API_BASE}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                ...options
+            };
+            
+            try {
+                const response = await fetch(url, config);
+                if (response.status === 401) {
+                    logout();
+                    return null;
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('API Error:', error);
+                return null;
+            }
+        }
+
+        // Profile functions
+        async function loadUserProfile() {
+            const profile = await apiCall('/profile');
+            if (profile) {
+                document.getElementById('profileName').value = profile.full_name || '';
+                document.getElementById('profileEmail').value = profile.email || '';
+                document.getElementById('profileAge').value = profile.age || '';
+                document.getElementById('profileBloodType').value = profile.blood_type || '';
+                document.getElementById('profileLocation').value = profile.location || '';
+                document.getElementById('profilePhone').value = profile.phone || '';
+            }
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                full_name: document.getElementById('profileName').value,
+                age: parseInt(document.getElementById('profileAge').value) || null,
+                blood_type: document.getElementById('profileBloodType').value,
+                location: document.getElementById('profileLocation').value,
+                phone: document.getElementById('profilePhone').value
+            };
+            
+            const result = await apiCall('/profile', {
+                method: 'PUT',
+                body: JSON.stringify(formData)
+            });
+            
+            if (result) {
+                alert('Profile updated successfully!');
+                loadUserProfile();
+            }
+        });
+
+        // Test functions
+        function openTestModal() {
+            document.getElementById('testModal').style.display = 'flex';
+        }
+
+        function previewImage() {
+            const file = document.getElementById('testImage').files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('previewImg').src = e.target.result;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('analyzeBtn').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function analyzeImage() {
+            const file = document.getElementById('testImage').files[0];
+            if (!file) {
+                alert('Please select an image first');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                const imageData = e.target.result;
+                
+                const result = await apiCall('/test', {
+                    method: 'POST',
+                    body: JSON.stringify({ image: imageData })
+                });
+                
+                if (result) {
+                    displayTestResults(result);
+                }
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function displayTestResults(result) {
+            const resultsDiv = document.getElementById('testResults');
+            resultsDiv.style.display = 'block';
+            
+            const statusClass = result.status === 'normal' ? 'status-normal' : 
+                              result.status === 'low' ? 'status-low' : 'status-high';
+            
+            resultsDiv.innerHTML = `
+                <h3>Test Results</h3>
+                <div class="hb-level">${result.hemoglobin_level} g/dL</div>
+                <div class="${statusClass}">Status: ${result.status.toUpperCase()}</div>
+                <p><strong>Confidence:</strong> ${(result.confidence * 100).toFixed(1)}%</p>
+                <div style="margin-top: 1rem;">
+                    <h4>Health Suggestions:</h4>
+                    <p style="white-space: pre-line;">${result.suggestions}</p>
+                </div>
+            `;
+        }
+
+        // Blood donation functions
+        function openBloodModal() {
+            showSection('blood');
+        }
+
+        function openRequestModal() {
+            document.getElementById('bloodRequestModal').style.display = 'flex';
+        }
+
+        function openDonorModal() {
+            document.getElementById('donorModal').style.display = 'flex';
+        }
+
+        document.getElementById('bloodRequestForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                patient_name: document.getElementById('requestPatientName').value,
+                blood_type: document.getElementById('requestBloodType').value,
+                units_needed: parseInt(document.getElementById('requestUnits').value),
+                hospital: document.getElementById('requestHospital').value,
+                city: document.getElementById('requestCity').value,
+                urgency: document.getElementById('requestUrgency').value,
+                contact_info: document.getElementById('requestContact').value
+            };
+            
+            const result = await apiCall('/blood-requests', {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            });
+            
+            if (result) {
+                alert('Blood request submitted successfully!');
+                closeModal('bloodRequestModal');
+                loadBloodListings();
+            }
+        });
+
+        document.getElementById('donorForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                donor_name: document.getElementById('donorName').value,
+                blood_type: document.getElementById('donorBloodType').value,
+                age: parseInt(document.getElementById('donorAge').value) || null,
+                location: document.getElementById('donorLocation').value,
+                contact_info: document.getElementById('donorContact').value,
+                availability: document.getElementById('donorAvailability').value
+            };
+            
+            const result = await apiCall('/blood-donations', {
+                method: 'POST',
+                body: JSON.stringify(formData)
+            });
+            
+            if (result) {
+                alert('Donor registration successful!');
+                closeModal('donorModal');
+                loadBloodListings();
+            }
+        });
+
+        async function loadBloodListings() {
+            const requests = await apiCall('/blood-requests');
+            const donations = await apiCall('/blood-donations');
+            
+            const listingsDiv = document.getElementById('bloodListings');
+            let html = '';
+            
+            if (requests && requests.length > 0) {
+                html += '<h3>Blood Requests</h3>';
+                requests.forEach(req => {
+                    html += `
+                        <div class="dashboard-card" style="text-align: left;">
+                            <h4>${req.patient_name}</h4>
+                            <p><strong>Blood Type:</strong> ${req.blood_type}</p>
+                            <p><strong>Units:</strong> ${req.units_needed}</p>
+                            <p><strong>Hospital:</strong> ${req.hospital}</p>
+                            <p><strong>Urgency:</strong> ${req.urgency}</p>
+                            <p><strong>Contact:</strong> ${req.contact_info}</p>
+                        </div>
+                    `;
+                });
+            }
+            
+            if (donations && donations.length > 0) {
+                html += '<h3>Available Donors</h3>';
+                donations.forEach(don => {
+                    html += `
+                        <div class="dashboard-card" style="text-align: left;">
+                            <h4>${don.donor_name}</h4>
+                            <p><strong>Blood Type:</strong> ${don.blood_type}</p>
+                            <p><strong>Location:</strong> ${don.location}</p>
+                            <p><strong>Availability:</strong> ${don.availability}</p>
+                            <p><strong>Contact:</strong> ${don.contact_info}</p>
+                        </div>
+                    `;
+                });
+            }
+            
+            listingsDiv.innerHTML = html;
+        }
+
+        // Chatbot functions
+        function toggleChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            modal.style.display = modal.style.display === 'flex' ? 'none' : 'flex';
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendChatMessage();
+            }
+        }
+
+        async function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage('You', message, 'user');
+            input.value = '';
+            
+            // Get bot response
+            const response = await apiCall('/chat', {
+                method: 'POST',
+                body: JSON.stringify({ message: message })
+            });
+            
+            if (response) {
+                addChatMessage('Health Assistant', response.response, 'bot');
+            }
+        }
+
+        function addChatMessage(sender, message, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.style.marginBottom = '1rem';
+            messageDiv.style.padding = '0.5rem';
+            messageDiv.style.borderRadius = '8px';
+            messageDiv.style.backgroundColor = type === 'user' ? '#e3f2fd' : '#f5f5f5';
+            messageDiv.innerHTML = `<strong>${sender}:</strong> ${message}`;
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        // Navigation functions
+        function showSection(sectionName) {
+            // Hide all sections
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('profileSection').style.display = 'none';
+            document.getElementById('historySection').style.display = 'none';
+            document.getElementById('bloodSection').style.display = 'none';
+            
+            // Show selected section
+            document.getElementById(sectionName + 'Section').style.display = 'block';
+            
+            // Load section-specific data
+            if (sectionName === 'history') {
+                loadTestHistory();
+            } else if (sectionName === 'blood') {
+                loadBloodListings();
+            }
+        }
+
+        async function loadTestHistory() {
+            const history = await apiCall('/test-history');
+            const historyDiv = document.getElementById('testHistory');
+            
+            if (history && history.length > 0) {
+                let html = '';
+                history.forEach(test => {
+                    const statusClass = test.status === 'normal' ? 'status-normal' : 
+                                      test.status === 'low' ? 'status-low' : 'status-high';
+                    
+                    html += `
+                        <div class="dashboard-card" style="text-align: left;">
+                            <h4>Test on ${new Date(test.created_at).toLocaleDateString()}</h4>
+                            <div class="hb-level" style="font-size: 2rem;">${test.hemoglobin_level} g/dL</div>
+                            <div class="${statusClass}">Status: ${test.status.toUpperCase()}</div>
+                            <p style="white-space: pre-line; margin-top: 1rem;">${test.suggestions}</p>
+                        </div>
+                    `;
+                });
+                historyDiv.innerHTML = html;
+            } else {
+                historyDiv.innerHTML = '<p>No test history available.</p>';
+            }
+        }
+
+        // Utility functions
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modals when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

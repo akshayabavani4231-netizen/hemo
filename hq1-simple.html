@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HemoQueen - Simple Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo {
+            color: #e63946;
+            font-size: 2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .button {
+            background: #e63946;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 16px;
+        }
+        .button:hover {
+            background: #c1121f;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 500px;
+            margin: 50px auto;
+            position: relative;
+        }
+        .close {
+            position: absolute;
+            right: 10px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-tint"></i> HemoQueen
+        </div>
+        <h1>HemoQueen - Advanced Hb Testing Technology</h1>
+        <p>This is a simplified test version to verify all buttons work correctly.</p>
+        
+        <h2>Test Buttons:</h2>
+        <button class="button" id="testBtn">Take Test</button>
+        <button class="button" id="donateBtn">Donate Blood</button>
+        <button class="button" id="needBtn">Need Blood</button>
+        <button class="button" id="learnBtn">Learn More</button>
+        
+        <div id="testModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Hemoglobin Test</h2>
+                <p>This would open the camera test interface.</p>
+                <button class="button" onclick="alert('Test completed!')">Simulate Test</button>
+            </div>
+        </div>
+        
+        <div id="donateModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Blood Donation</h2>
+                <p>Register as a blood donor.</p>
+                <input type="text" placeholder="Your name" style="width: 100%; padding: 10px; margin: 10px 0;">
+                <button class="button" onclick="alert('Thank you for registering!')">Register</button>
+            </div>
+        </div>
+        
+        <div id="needModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Need Blood</h2>
+                <p>Request blood donation.</p>
+                <input type="text" placeholder="Patient name" style="width: 100%; padding: 10px; margin: 10px 0;">
+                <button class="button" onclick="alert('Request submitted!')">Submit Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('HemoQueen Simple Test - Initializing...');
+        
+        // Get modal elements
+        const testModal = document.getElementById('testModal');
+        const donateModal = document.getElementById('donateModal');
+        const needModal = document.getElementById('needModal');
+        
+        // Get button elements
+        const testBtn = document.getElementById('testBtn');
+        const donateBtn = document.getElementById('donateBtn');
+        const needBtn = document.getElementById('needBtn');
+        const learnBtn = document.getElementById('learnBtn');
+        
+        // Get close buttons
+        const closeButtons = document.querySelectorAll('.close');
+        
+        // Button event listeners
+        testBtn.addEventListener('click', () => {
+            testModal.style.display = 'block';
+        });
+        
+        donateBtn.addEventListener('click', () => {
+            donateModal.style.display = 'block';
+        });
+        
+        needBtn.addEventListener('click', () => {
+            needModal.style.display = 'block';
+        });
+        
+        learnBtn.addEventListener('click', () => {
+            alert('This would scroll to the Learn More section!');
+        });
+        
+        // Close modal when clicking X
+        closeButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                testModal.style.display = 'none';
+                donateModal.style.display = 'none';
+                needModal.style.display = 'none';
+            });
+        });
+        
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            if (event.target.classList.contains('modal')) {
+                testModal.style.display = 'none';
+                donateModal.style.display = 'none';
+                needModal.style.display = 'none';
+            }
+        });
+        
+        console.log('HemoQueen Simple Test - Initialization complete!');
+    </script>
+</body>
+</html>
